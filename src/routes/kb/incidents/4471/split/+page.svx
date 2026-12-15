@@ -2,7 +2,7 @@
 layout: runbook
 title: '#4471 · three problems, not one'
 owner: ppr88
-status: open
+status: closed
 reviewed: 2026-12-15
 signature: ppr88
 ---
@@ -18,24 +18,25 @@ signature: ppr88
 
 [#4471](/kb/incidents/4471) was merged by subject line ([decision 0001](/kb/decisions/0001-dedupe-by-subject))
 and marked known: one issue, one fix queued. Read by what each report says, it holds three
-problems. The queued parser fix closes only the first one.
+problems. Engineering closed #4471 on 5 October.
 
 <ProblemTable ticket={4471} {issues} />
 
-<Callout kind="warn">
-Shipping the parser fix will not end #4471. The booking-v3 form and the one-day shift keep
-producing reports until each has its own fix.
+<Callout>
+Closed 5 October. `parser`: fixed (`fix(dates): parse dd/mm for eu locales`). `hint`: won't fix,
+the booking-v3 form is retired. `one-day-shift`: closed with the parser fix, under which the desk
+files it. Reopen its ticket if one-day shifts are reported after the fix.
 </Callout>
 
 ## The three problems
 
 **`parser`: the shared parser reads dates month first.** Day-first tenants get day and month
-swapped: "booked 7 April, invite for 4 July". This is the fix that is queued.
+swapped: "booked 7 April, invite for 4 July". Fixed.
 
 **`hint`: booking-v3 shows `MM/DD/YYYY` under its date field.** Tenants on booking-v3 write
 the day first, so their people follow the hint and type the month first, and the form then reads
 the date the tenant's way. Same symptom as `parser`, different code: fixing the parser does not
-change the form's hint. Only reports sent through the form, from booking-v3 tenants.
+change the form's hint. Only reports sent through the form, from booking-v3 tenants. Won't fix: the form is retired.
 
 **`one-day-shift`: the date moves by one day, it does not swap.** "Tuesday 12 May shows as
 Monday 11 May", "client in Lisbon got Tuesday, client in Toronto got Monday", "every booking in
@@ -54,7 +55,7 @@ the cause table on #4471 still files them under `parser` by tenant.
 
 ## For the desk
 
-- Keep #4471 for `parser`. Move `hint` and `one-day-shift` reports to their own tickets.
+- A new one-day shift after 5 October means `one-day-shift` was not part of the parser fix: reopen it.
 - A subject line says what the reporter felt, not what broke. Read the body before you merge.
 
 <RenderStamp {signature} />
