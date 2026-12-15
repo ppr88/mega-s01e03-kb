@@ -1,0 +1,60 @@
+---
+layout: runbook
+title: '#4471 · three problems, not one'
+owner: ppr88
+status: open
+reviewed: 2026-12-15
+signature: ppr88
+---
+
+<script>
+  import ProblemTable from '#lib/kb/ProblemTable.svelte';
+  import Callout from '#lib/kb/Callout.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+
+  const repo = 'https://github.com/ppr88/mega-s01e03-kb/issues';
+  const issues = { parser: `${repo}/1`, hint: `${repo}/2`, 'one-day-shift': `${repo}/3` };
+</script>
+
+[#4471](/kb/incidents/4471) was merged by subject line ([decision 0001](/kb/decisions/0001-dedupe-by-subject))
+and marked known: one issue, one fix queued. Read by what each report says, it holds three
+problems. The queued parser fix closes only the first one.
+
+<ProblemTable ticket={4471} {issues} />
+
+<Callout kind="warn">
+Shipping the parser fix will not end #4471. The booking-v3 form and the one-day shift keep
+producing reports until each has its own fix.
+</Callout>
+
+## The three problems
+
+**`parser`: the shared parser reads dates month first.** Day-first tenants get day and month
+swapped: "booked 7 April, invite for 4 July". This is the fix that is queued.
+
+**`hint`: booking-v3 shows `MM/DD/YYYY` under its date field.** Tenants on booking-v3 write
+the day first, so their people follow the hint and type the month first, and the form then reads
+the date the tenant's way. Same symptom as `parser`, different code: fixing the parser does not
+change the form's hint. Only reports sent through the form, from booking-v3 tenants.
+
+**`one-day-shift`: the date moves by one day, it does not swap.** "Tuesday 12 May shows as
+Monday 11 May", "client in Lisbon got Tuesday, client in Toronto got Monday", "every booking in
+June is one day off", "the invite arrived before I made the booking". That is time zone or
+daylight-saving handling, not date order. The desk had already noted these as one-day moves, and
+the cause table on #4471 still files them under `parser` by tenant.
+
+## How this was counted
+
+- Duplicate rows from the export's overlapping pages count once (one id, one report).
+- `parser` vs `hint` is the desk's own rule in `causes.ts`: tenant locale, booking form and channel.
+- `one-day-shift` is the desk's own list in `desk-notes.json`. Each of those reports was read:
+  none of them shows a day/month swap. Every other report that names two dates names a day/month
+  swap; the few that name none describe a swapped month.
+- Subject lines and intake tags were not used: intake tags disagree with the cause in both directions.
+
+## For the desk
+
+- Keep #4471 for `parser`. Move `hint` and `one-day-shift` reports to their own tickets.
+- A subject line says what the reporter felt, not what broke. Read the body before you merge.
+
+<RenderStamp {signature} />
