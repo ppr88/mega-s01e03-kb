@@ -4,7 +4,7 @@ title: '#4471 · three problems, not one'
 owner: ppr88
 status: closed
 reviewed: 2026-12-15
-signature: ppr88
+signature: 'v1.eyJzdWIiOiI0MzEyIiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTczMzAwNzUsImV4cCI6MTc5NzQxNjQ3NX0.JxHc2V4-JBkH4HgCEWPh2fxbV2owlyoGyu3kofpEmJQ'
 ---
 
 <script>
